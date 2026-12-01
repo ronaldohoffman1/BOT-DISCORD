@@ -21,7 +21,7 @@
 const { classes } = require('../../src/config');
 
 const GUIA_CLASSES = classes.map(c => ({
-  name: c.channel, type: 'text', readOnly: true, optional: true,
+  name: c.channel, type: 'text', readOnly: true, optional: true, match: [c.en.toLowerCase().replace(/[^a-z]/g, '')],
   topic: `${c.name.split('┃')[1]} (${c.en}) — builds PvE e PvP, vídeos e links`
 }));
 
@@ -111,7 +111,7 @@ module.exports = {
         { name: '🔊・Bate Papo 2', type: 'voice', match: ['batepapo2'] },
         { name: '🔊・Bate Papo 3', type: 'voice', match: ['batepapo3'] },
         { name: '🎮・Jogando', type: 'voice', match: ['jogando'] },
-        { name: '💤・Ausente (AFK)', type: 'voice', match: ['ausenteafk', 'ausente'], optional: true }
+        { name: '💤・Ausente (AFK)', type: 'voice', match: ['ausenteafk'], optional: true }
       ]
     },
     {

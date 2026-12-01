@@ -136,6 +136,7 @@ client.once('clientReady', async () => {
     const finalCats = [];
     const orderPlan = [];
     const warnings = [];
+    const deferred = [];
 
     for (const cd of layout.categories) {
       const wantedSlugs = [...cd.match, slug(cd.name)];
@@ -199,16 +200,19 @@ client.once('clientReady', async () => {
         }
       }
 
-      // salas que já estão na categoria e não estão no layout
-      if (cat && cd.patchChildren) {
-        const extra = guild.channels.cache.filter(c => c.parentId === cat.id && !used.has(c.id));
-        for (const ch of extra.values()) {
-          used.add(ch.id);
-          log(`   ↪️ sala existente mantida: ${ch.name}`);
-          await patch(ch, desired(cd.access, { voice: isVoice(ch) }), ch.name);
-        }
-      }
+      // salas que já estão na categoria e não estão no layout: tratadas só DEPOIS de todas as categorias
+      // (outra categoria pode precisar delas, ex: "recrutamento" vai para VISITANTES)
+      if (cat && cd.patchChildren) deferred.push({ cat, cd });
       orderPlan.push({ cat, ordered: orderedHere });
+    }
+
+    for (const { cat, cd } of deferred) {
+      const extra = guild.channels.cache.filter(c => c.parentId === cat.id && !used.has(c.id));
+      for (const ch of extra.values()) {
+        used.add(ch.id);
+        log(`   ↪️ [${cd.name}] sala existente mantida: ${ch.name}`);
+        await patch(ch, desired(cd.access, { voice: isVoice(ch) }), ch.name);
+      }
     }
 
     // ---------- O que sobrou ----------
@@ -230,7 +234,7 @@ client.once('clientReady', async () => {
         if (!cat || !ordered.length) continue;
         const texts = ordered.filter(c => !isVoice(c));
         const voices = ordered.filter(isVoice);
-        await guild.channels.setPositions([...texts, ...voices].map((c, i) => ({ channel: c.id, position: i, parent: cat.id, lockPermissions: false })));
+        await guild.channels.setPositions([...texts, ...voices].map((c, i) => ({ channel: c.id, position: i })));
       }
       log('\n🎉 Novo layout aplicado.');
     } else {
@@ -246,7 +250,7 @@ client.once('clientReady', async () => {
 });
 
 function saveBackup(guild, file) {
-  const ow = c => c.permissionOverwrites.cache.map(o => ({ id: o.id, type: o.type, allow: o.allow.bitfield.toString(), deny: o.deny.bitfield.toString() }));
+  const ow = c => c.permissionOverwrites ? c.permissionOverwrites.cache.map(o => ({ id: o.id, type: o.type, allow: o.allow.bitfield.toString(), deny: o.deny.bitfield.toString() })) : [];
   const data = {
     guild: { id: guild.id, name: guild.name },
     roles: guild.roles.cache.map(r => ({ id: r.id, name: r.name, color: r.hexColor, position: r.position, hoist: r.hoist, permissions: r.permissions.bitfield.toString() })),
