@@ -8,6 +8,7 @@ const { posts } = require('./conteudo-gs');
  *   node scripts/v2/postar-guias.js --enviar → apaga as mensagens antigas DO BOT nessas salas e posta
  */
 const SEND = process.argv.includes('--enviar');
+const ONLY = (process.argv.find(a => a.startsWith('--so=')) || '').slice(5); // ex: --so=guialudrasantuario
 const slug = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] });
@@ -17,6 +18,7 @@ client.once('clientReady', async () => {
     const guild = await client.guilds.fetch(process.env.GUILD_ID);
     await guild.channels.fetch();
     for (const p of posts) {
+      if (ONLY && p.channelSlug !== ONLY) continue;
       const slugs = [p.channelSlug, ...(p.alt || [])];
       const ch = guild.channels.cache.find(c => c.isTextBased() && !c.isVoiceBased() && slugs.includes(slug(c.name)));
       if (!ch) { console.log(`⚠️ Sala não encontrada para "${p.channelSlug}" — rode reorganizar.js --apply primeiro`); continue; }

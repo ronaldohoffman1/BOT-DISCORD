@@ -147,10 +147,69 @@ const erros = [
   }
 ];
 
+const ludra = [
+  {
+    title: '📖 SANTUÁRIO: PURIFICAÇÃO DA EROSÃO — Guia rápido',
+    color: GOLD,
+    description:
+      'Mecânicas principais e pontos críticos da raid para evitar wipes e otimizar o DPS da **FightKings**.\n\n' +
+      '⚔️ **Boss 1** — mecânica do Arqueiro (Ranger)\n' +
+      '🛡️ **Boss 2** — controle de arena, limpeza e sincronia\n' +
+      '👑 **Boss Final: Ludra** — Erosão, ataques amplos e fase final'
+  },
+  {
+    title: '⚔️ Boss 1 — Atenção máxima na mecânica do Arqueiro (Ranger)',
+    color: 0xE74C3C,
+    description:
+      'O Boss 1 exige controle total de posicionamento e execução limpa da mecânica de linha do Arqueiro, que é a principal causa de mortes na sala.\n\n' +
+      '**🎯 Mecânica do Arqueiro (foco principal)**\n' +
+      '• **Identificação do alvo:** durante a luta, o Arqueiro mira e trava um jogador específico com uma linha/laser de mira (marcação de disparo perfurante).\n' +
+      '• **Como funciona:** o disparo atravessa em linha reta tudo o que estiver entre o Arqueiro e o jogador marcado — ou exige interceptação/alinhamento específico conforme a fase da marca.\n\n' +
+      '**O que o jogador marcado deve fazer**\n' +
+      '• **Não corra para cima da party:** ao ver a linha/marca em você, afaste-se imediatamente do agrupamento dos DPS e Healers para não varrer o time inteiro com o tiro.\n' +
+      '• **Mantenha a linha limpa e estável:** pare em um ângulo seguro nas bordas/laterais da arena para que os outros saibam exatamente onde o disparo vai passar (ou para o Tank/off-tank interceptar na frente, se for mecânica de bloqueio).\n' +
+      '• **Use defensivos/esquiva na hora do impacto:** guarde dash, iframe ou redução de dano para o momento em que o carregamento da flecha fechar.\n\n' +
+      '**O que o resto da party deve fazer**\n' +
+      '• **Nunca cruze a frente da linha vermelha/mirada** entre o Arqueiro e o alvo marcado.\n' +
+      '• Se houver adds arqueiros surgindo nas bordas, dê **prioridade total de foco/CC** para eliminá-los rápido, antes que acumulem disparos cruzados na arena.\n\n' +
+      '**Posicionamento geral no Boss 1**\n' +
+      '• O Tank mantém o boss virado de costas para o grupo; melee bate pelas costas/laterais e evita cones frontais e AoEs no chão.'
+  },
+  {
+    title: '🛡️ Boss 2 — Controle de arena, limpeza e sincronia',
+    color: 0x3498DB,
+    description:
+      'O Boss 2 pune falta de atenção com acúmulo de dano em área e falhas de limpeza de mecânica.\n\n' +
+      '**Limpeza de AoEs e zonas de Erosão**\n' +
+      '• Ao receber marcação de poça/explosão, leve para a **borda da arena** antes de estourar, para não sujar o centro onde o grupo precisa se movimentar.\n\n' +
+      '**Prioridade de adds / objetos da sala**\n' +
+      '• Sempre que surgirem adds, totens ou cristais de erosão, **pare o dano no boss e limpe imediatamente**, para evitar buff no boss ou explosão em área (wipe).\n\n' +
+      '**Quebra / interrupção e burst**\n' +
+      '• Guarde habilidades de stagger/quebra e cooldowns ofensivos para a **janela de vulnerabilidade** após a mecânica principal do boss.\n' +
+      '• Mantenha o grupo próximo o suficiente para receber cura em área dos Clerics/Chanters, espalhando apenas nas marcações individuais.'
+  },
+  {
+    title: '👑 Boss Final — Ludra (Purificação da Erosão)',
+    color: 0xF1C40F,
+    description:
+      'Na Ludra, a luta mistura dano alto contínuo, checagem de mecânica em grupo e gerenciamento de espaço na arena.\n\n' +
+      '**Gestão de Erosão / Purificação**\n' +
+      '• Fique atento ao acúmulo de stacks/debuff de **Erosão**. Faça a limpeza/purificação no ponto indicado da mecânica **antes de atingir o limite crítico**.\n\n' +
+      '**Leitura de ataques amplos (cones, ondas e anéis)**\n' +
+      '• A Ludra alterna ataques frontais largos com ondas/explosões em anel na arena. Jogue **próximo ao hitbox** para atravessar cones curtos rapidamente e guarde mobilidade (dash) para sair das áreas maiores.\n\n' +
+      '**Mecânicas de grupo (Soak / Spread)**\n' +
+      '• **Marcação de compartilhamento (seta/círculo de grupo):** junte-se rapidamente com o time para dividir o dano.\n' +
+      '• **Marcação individual:** afaste-se para não sobrepor círculos em cima de outros jogadores.\n\n' +
+      '**Fase final (Enrage / pressão máxima)**\n' +
+      '• Nos últimos **20%–30% de HP**, a frequência das habilidades aumenta. Priorize sobreviver e executar a mecânica antes de forçar DPS.'
+  }
+];
+
 module.exports = {
   posts: [
     { channelSlug: 'progressaodegs', messages: progressao },
     { channelSlug: 'truquegeartransfer', messages: gearTransfer },
-    { channelSlug: 'errosqueatrasam', messages: erros }
+    { channelSlug: 'errosqueatrasam', messages: erros },
+    { channelSlug: 'guialudrasantuario', messages: ludra }
   ]
 };
