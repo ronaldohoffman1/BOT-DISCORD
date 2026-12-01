@@ -450,7 +450,8 @@ client.on('interactionCreate', async (interaction) => {
       customId === 'evento_cat_select' ||
       customId === 'select_encerrar_evento' ||
       customId === 'select_ver_evento_detalhes' ||
-      customId.startsWith('select_remover_membro_evento')
+      customId.startsWith('select_remover_membro_evento') ||
+      customId.startsWith('hier_')
     ) {
       return handleRankingInteraction(interaction);
     }
@@ -459,7 +460,7 @@ client.on('interactionCreate', async (interaction) => {
   // Trata Botões
   if (interaction.isButton()) {
     const [action] = interaction.customId.split(':');
-    if (['pa', 'pr', 'aa', 'ar', 'lr', 'ee', 'eec'].includes(action) || interaction.customId.startsWith('btn_guia_') || interaction.customId.startsWith('btn_criar_') || interaction.customId.startsWith('btn_encerrar_') || interaction.customId.startsWith('btn_historico_')) {
+    if (['pa', 'pr', 'aa', 'ar', 'lr', 'ee', 'eec'].includes(action) || interaction.customId.startsWith('hier_') || interaction.customId.startsWith('btn_guia_') || interaction.customId.startsWith('btn_criar_') || interaction.customId.startsWith('btn_encerrar_') || interaction.customId.startsWith('btn_historico_')) {
       return handleRankingInteraction(interaction);
     }
 

@@ -368,6 +368,13 @@ async function setupGuildRooms(guild, client, forceRefresh = false) {
     }
   }
 
+  // 3b. Quadro de membros da hierarquia (botões de adicionar/remover)
+  try {
+    results.push(await require("./hierarquia").syncHierarquiaRoster(guild, client));
+  } catch (err) {
+    results.push(`⚠️ Erro no quadro de hierarquia: ${err.message}`);
+  }
+
   // 4. Salas de Convocação PvP e PvE
   const convocacoes = [
     { tipo: "pvp", keywords: ["convocacao-pvp", "convocação-pvp", "evento-pvp"], titleMatch: "CONVOCAÇÃO DE EVENTOS PvP" },

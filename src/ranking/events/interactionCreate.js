@@ -116,6 +116,7 @@ async function handleSlash(interaction, commands) {
 // ── Select menus ──────────────────────────────────────────────────────────────
 
 async function handleSelect(interaction, commands) {
+  if (interaction.customId.startsWith("hier_")) return require("../hierarquia").handleSelect(interaction);
   if (interaction.customId === "select_encerrar_evento") {
     // Responde instantaneamente (< 30ms) para evitar timeout
     await interaction.deferUpdate().catch(() => {});
@@ -554,6 +555,7 @@ async function handleSelect(interaction, commands) {
 // ── Botões ────────────────────────────────────────────────────────────────────
 
 async function handleButton(interaction) {
+  if (interaction.customId.startsWith("hier_")) return require("../hierarquia").handleButton(interaction);
   const [action, eventIdStr] = interaction.customId.split(":");
   const isModalOpener =
     interaction.customId === "btn_criar_evento" ||
@@ -1590,6 +1592,7 @@ Presenças registradas: **${attendance.length}**. O relatório foi enviado para 
 // ── Modais ────────────────────────────────────────────────────────────────────
 
 async function handleModal(interaction) {
+  if (interaction.customId.startsWith("hier_")) return require("../hierarquia").handleModal(interaction);
   // ── Modal: Aplicar Advertência (via seleção de membro ou modal direto) ──
   if (
     interaction.customId === "modal_aplicar_advertencia" ||

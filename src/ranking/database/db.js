@@ -57,6 +57,40 @@ try { db.exec("ALTER TABLE events ADD COLUMN start_at TEXT"); } catch {}
 try { db.exec("ALTER TABLE events ADD COLUMN event_type TEXT NOT NULL DEFAULT 'normal'"); } catch {}
 try { db.exec("ALTER TABLE attendance ADD COLUMN role TEXT NOT NULL DEFAULT 'Membro'"); } catch {}
 
+// ── Hierarquia (quadro de membros da guilda) ──
+db.exec(`
+  CREATE TABLE IF NOT EXISTS hierarchy (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    rank TEXT NOT NULL,
+    class_key TEXT NOT NULL,
+    name TEXT NOT NULL COLLATE NOCASE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+  );
+  CREATE UNIQUE INDEX IF NOT EXISTS ix_hierarchy_name ON hierarchy(name);
+`);
+
+const HIERARCHY_RANKS = ["comandante", "subcomandante", "elite", "legionario"];
+
+function getHierarchy() {
+  const rows = db.prepare("SELECT * FROM hierarchy ORDER BY id").all();
+  return rows.sort((a, b) => HIERARCHY_RANKS.indexOf(a.rank) - HIERARCHY_RANKS.indexOf(b.rank) || a.id - b.id);
+}
+function getHierarchyMember(id) {
+  return db.prepare("SELECT * FROM hierarchy WHERE id = ?").get(id);
+}
+function findHierarchyByName(name) {
+  return db.prepare("SELECT * FROM hierarchy WHERE name = ? COLLATE NOCASE").get(name);
+}
+function addHierarchyMember(rank, classKey, name) {
+  return db.prepare("INSERT INTO hierarchy (rank, class_key, name) VALUES (?, ?, ?)").run(rank, classKey, name);
+}
+function removeHierarchyMember(id) {
+  return db.prepare("DELETE FROM hierarchy WHERE id = ?").run(id);
+}
+function countHierarchy() {
+  return db.prepare("SELECT COUNT(*) AS n FROM hierarchy").get().n;
+}
+
 // ── Eventos ───────────────────────────────────────────────────────────────────
 
 function createEvent(name, description, createdBy, category, startAt = null) {
@@ -267,6 +301,14 @@ function getUserCategoryBreakdown(userId) {
 }
 
 module.exports = {
+  // hierarquia
+  HIERARCHY_RANKS,
+  getHierarchy,
+  getHierarchyMember,
+  findHierarchyByName,
+  addHierarchyMember,
+  removeHierarchyMember,
+  countHierarchy,
   // categorias
   createCategory,
   deleteCategory,
