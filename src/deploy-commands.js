@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('./env');
 const { REST, Routes } = require('discord.js');
 const slashCommands = require('./commands');
 const { rankingCommandsArray } = require('./ranking');
