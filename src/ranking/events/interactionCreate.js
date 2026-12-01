@@ -16,6 +16,7 @@ const {
   buildLudraComponents,
 } = require("../utils/attendanceEmbed");
 const { isEventLeader, canRemoveAttendance, findChannelByKeywords } = require("../guildGuides");
+const { announceEventClosure } = require("../utils/closureReport");
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -150,6 +151,9 @@ async function handleSelect(interaction, commands) {
       embeds: [],
     });
     scheduleAutoDelete(interaction, 60000);
+
+    // Publica o relatório do evento (nome, participantes com nick/emoji, data e hora) em #controle-de-presença
+    await announceEventClosure(interaction.guild, closedEvent, attendance, interaction.member?.displayName);
 
     // Deleta o card do evento do chat (limpa o canal de presenças)
     if (closedEvent.message_id && closedEvent.channel_id) {

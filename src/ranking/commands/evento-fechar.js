@@ -2,6 +2,7 @@ const { SlashCommandBuilder, PermissionFlagsBits } = require("discord.js");
 const db = require("../database/db");
 const { buildEventEmbed, buildEventComponents } = require("../utils/attendanceEmbed");
 const { isEventLeader, findChannelByKeywords } = require("../guildGuides");
+const { announceEventClosure } = require("../utils/closureReport");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -81,6 +82,9 @@ module.exports = {
     await interaction.editReply({
       content: `🔒 **Evento #${id} (${event.name}) encerrado com sucesso!**\nTotal de presenças registradas: **${attendance.length}**.`,
     });
+
+    // Publica o relatório do evento (nome, participantes com nick/emoji, data e hora) em #controle-de-presença
+    await announceEventClosure(interaction.guild, closedEvent, attendance, interaction.member?.displayName);
 
     // Atualiza o card público no canal para o estado "encerrado" em segundo plano
     if (event.message_id && event.channel_id) {
