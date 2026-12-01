@@ -36,7 +36,7 @@ const rest = new REST({ version: '10' }).setToken(token);
     }
 
     // Se configurado um bot separado para o Nemon com token próprio
-    const nemonToken = process.env.NEMON_DISCORD_TOKEN;
+    const nemonToken = process.env.NEMON_DISCORD_TOKEN || process.env.DISCORD_TOKEN_KOKUSHIBO;
     const nemonClientId = process.env.NEMON_CLIENT_ID || clientId;
     if (nemonToken && nemonToken !== token) {
       console.log(`🔄 Registrando comandos no bot dedicado Nemon Ranking...`);

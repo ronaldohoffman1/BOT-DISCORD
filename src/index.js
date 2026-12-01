@@ -61,7 +61,7 @@ client.once('clientReady', async () => {
   // Salas de voz numeradas automáticas (PvE e PvP)
   startAutoVoice(client);
 
-  const nemonToken = process.env.NEMON_DISCORD_TOKEN;
+  const nemonToken = process.env.NEMON_DISCORD_TOKEN || process.env.DISCORD_TOKEN_KOKUSHIBO;
   const isDualBot = !!(nemonToken && nemonToken !== process.env.DISCORD_TOKEN);
   const botCommands = isDualBot ? slashCommands.guildCommands : slashCommands;
 
@@ -585,7 +585,7 @@ client.login(token).catch((err) => {
 
 // Se configurado token secundário separado (Kokushibo), inicia em PARALELO IMEDIATAMENTE
 // sem aguardar carregamento, cargos ou REST do Akaza
-const nemonToken = process.env.NEMON_DISCORD_TOKEN;
+const nemonToken = process.env.NEMON_DISCORD_TOKEN || process.env.DISCORD_TOKEN_KOKUSHIBO;
 const isDualBot = !!(nemonToken && nemonToken !== token);
 if (isDualBot) {
   startStandaloneRankingBot(nemonToken);
