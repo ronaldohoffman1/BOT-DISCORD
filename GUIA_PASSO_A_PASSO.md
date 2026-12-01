@@ -14,7 +14,7 @@ Este guia ensina do zero como criar o seu bot no Discord, dar as permissões nec
 5. Na aba lateral esquerda em **"General Information"**:
    - Copie o **APPLICATION ID** (Client ID) e guarde.
 
---- xxx 
+---
 
 ## 2️⃣ Configurar o Bot e Ativar as Intenções (MUITO IMPORTANTE)
 
@@ -22,7 +22,7 @@ Este guia ensina do zero como criar o seu bot no Discord, dar as permissões nec
 2. Clique no botão **"Reset Token"** (ou "Copy Token" se aparecer) para gerar o **TOKEN** do bot.
    > ⚠️ **Atenção:** Guarde esse token em segredo! Ele é a senha do seu bot.
 3. Role a página para baixo até a seção **"Privileged Gateway Intents"**:
-   - ✅ Ative a opção **SERVER MEMBERS INTENT** *(Obrigatório para o bot detectar quando um novo membro entra no servidor)*.
+   - ✅ Ative a opção **SERVER MEMBERS INTENT** _(Obrigatório para o bot detectar quando um novo membro entra no servidor)_.
    - ✅ Ative a opção **MESSAGE CONTENT INTENT**.
 4. Clique no botão verde **"Save Changes"** no rodapé.
 
@@ -35,8 +35,8 @@ Este guia ensina do zero como criar o seu bot no Discord, dar as permissões nec
    - ✅ `bot`
    - ✅ `applications.commands`
 3. Na caixa **"BOT PERMISSIONS"** que abrirá abaixo, selecione:
-   - ✅ `Administrator` *(Recomendado para não ter problemas de permissão)*
-   - *(Ou se preferir permissões específicas: Gerenciar Cargos / Manage Roles, Ver Canais, Enviar Mensagens, Inserir Links).*
+   - ✅ `Administrator` _(Recomendado para não ter problemas de permissão)_
+   - _(Ou se preferir permissões específicas: Gerenciar Cargos / Manage Roles, Ver Canais, Enviar Mensagens, Inserir Links)._
 4. No final da página, copie a **"GENERATED URL"**.
 5. Abra essa URL em uma nova aba do seu navegador, escolha o servidor da sua guilda e clique em **Autorizar**.
 
@@ -53,6 +53,7 @@ GUILD_ID=cole_o_id_do_seu_servidor_aqui
 ```
 
 > 💡 **Como pegar o ID do seu Servidor (GUILD_ID)?**
+>
 > 1. No Discord, vá em **Configurações de Usuário** (engrenagem) ➔ **Avançado** ➔ Ative o **Modo Desenvolvedor**.
 > 2. Clique com o botão direito no ícone do servidor da sua guilda e selecione **"Copiar ID do Servidor"**.
 > 3. Colocar o `GUILD_ID` faz com que os comandos (`/setup-cargos`, etc.) apareçam **instantaneamente** no servidor!
@@ -76,10 +77,12 @@ Para que qualquer bot consiga dar ou tirar cargos dos membros, **o cargo do bot 
 Você pode iniciar de duas formas:
 
 ### Opção A (Com 1 clique no Windows):
+
 1. Dê um duplo clique no arquivo [`registrar-comandos.bat`](file:///c:/Users/hoffm/Desktop/dISCORD/registrar-comandos.bat) para registrar os comandos `/` no servidor.
 2. Dê um duplo clique no arquivo [`iniciar.bat`](file:///c:/Users/hoffm/Desktop/dISCORD/iniciar.bat) para ligar o bot!
 
 ### Opção B (Pelo Terminal / Prompt):
+
 ```bash
 npm.cmd run deploy
 npm.cmd start
@@ -97,7 +100,7 @@ Depois que o bot estiver online, use os comandos no seu servidor:
      - Medalhas do Dota 2
      - Modos PvE / PvP do Conan Exiles
      - Todos os elos do Valorant
-   - *(Economiza horas de trabalho manual criando cargo por cargo!)*
+   - _(Economiza horas de trabalho manual criando cargo por cargo!)_
 
 2. **/setup-cargos** (ou `/setup-cargos #canal`)
    - Envia o painel bonito e permanente com os menus dropdown para os membros escolherem seus cargos.
