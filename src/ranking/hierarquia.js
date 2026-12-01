@@ -58,8 +58,60 @@ const SEED = [
 ];
 
 const classByKey = (key) => config.classes.find((c) => c.key === key);
-const classLabel = (c) => c.name.split("┃")[1] || c.key;
+const classLabel = (c) => (c.key === "cantor" ? "Chanter" : (c.name.split("┃")[1] || c.key));
 const lineOf = (m) => `${classByKey(m.class_key)?.emoji || "▫️"} | ${m.name}`;
+
+function chunkLines(lines, maxLen = 960) {
+  const chunks = [];
+  let cur = "";
+  for (const l of lines) {
+    if (cur && (cur + l + "\n").length > maxLen) {
+      chunks.push(cur.trimEnd());
+      cur = "";
+    }
+    cur += l + "\n";
+  }
+  if (cur) chunks.push(cur.trimEnd());
+  return chunks;
+}
+
+/**
+ * Agrupa somente os Legionários por categoria de classe, respeitando o limite de 1024 chars por field.
+ */
+function buildLegionarioChunks(members) {
+  if (!members.length) return ["*Ninguém no momento.*"];
+
+  const blocks = [];
+  for (const cls of config.classes) {
+    const group = members.filter((m) => m.class_key === cls.key);
+    if (!group.length) continue;
+    const header = `${cls.emoji} **${classLabel(cls)} (${group.length})**`;
+    const body = group.map(lineOf);
+    blocks.push([header, ...body].join("\n"));
+  }
+
+  const knownKeys = new Set(config.classes.map((c) => c.key));
+  const others = members.filter((m) => !knownKeys.has(m.class_key));
+  if (others.length) {
+    blocks.push([`▫️ **Outros (${others.length})**`, ...others.map(lineOf)].join("\n"));
+  }
+
+  const chunks = [];
+  let cur = "";
+  for (const block of blocks) {
+    const sep = cur ? "\n\n" : "";
+    if (cur && (cur + sep + block).length > 960) {
+      chunks.push(cur);
+      cur = block;
+    } else if (!cur && block.length > 960) {
+      chunks.push(...chunkLines(block.split("\n"), 960));
+    } else {
+      cur += sep + block;
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks.length ? chunks : ["*Ninguém no momento.*"];
+}
 
 function seedIfEmpty() {
   if (db.countHierarchy() > 0) return false;
@@ -83,23 +135,29 @@ function buildEmbed() {
   for (const key of db.HIERARCHY_RANKS) {
     const r = RANKS[key];
     const members = all.filter((m) => m.rank === key);
-    const lines = members.map(lineOf);
-    // campo do Discord aceita até 1024 caracteres: divide se precisar
-    const chunks = [];
-    let cur = "";
-    for (const l of lines) {
-      if ((cur + l + "\n").length > 1000) { chunks.push(cur); cur = ""; }
-      cur += l + "\n";
-    }
-    if (cur) chunks.push(cur);
-    if (!chunks.length) chunks.push("*Ninguém no momento.*");
+    const chunks = key === "legionario"
+      ? buildLegionarioChunks(members)
+      : (members.length ? chunkLines(members.map(lineOf), 960) : ["*Ninguém no momento.*"]);
+
     chunks.forEach((text, i) => {
+      const prefix = i === 0 ? `*${r.desc}*\n` : "";
       embed.addFields({
         name: i === 0 ? `${r.icon} ${r.label} (${members.length})` : `${r.icon} ${r.label} (cont.)`,
-        value: (i === 0 ? `*${r.desc}*\n` : "") + text
+        value: prefix + text
       });
     });
   }
+
+  // Contagem de classes da guilda (todos os membros do quadro) sempre no final da lista
+  const countLines = config.classes.map((cls) => {
+    const count = all.filter((m) => m.class_key === cls.key).length;
+    return `${cls.emoji} **${classLabel(cls)}:** ${count}`;
+  });
+
+  embed.addFields({
+    name: "📊 Contagem por Classe na Guilda",
+    value: countLines.join("\n")
+  });
 
   return embed
     .setFooter({ text: `Fight Kings • ${all.length} membros no quadro` })
