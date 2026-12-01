@@ -7,6 +7,8 @@ const {
   EmbedBuilder,
   StringSelectMenuBuilder,
   UserSelectMenuBuilder,
+  ButtonBuilder,
+  ButtonStyle,
 } = require("discord.js");
 const db = require("../database/db");
 const {
@@ -563,7 +565,7 @@ async function handleButton(interaction) {
 
   const isEventAction =
     !isModalOpener && (
-      ["pa", "pr", "lr", "lj", "btn_ludra_confirmar", "btn_ludra_recusar"].includes(action) ||
+      ["pa", "pr", "lr", "lj", "ee", "eec", "btn_ludra_confirmar", "btn_ludra_recusar"].includes(action) ||
       interaction.customId.startsWith("lr_leave:") ||
       interaction.customId.startsWith("lr_escalar:") ||
       interaction.customId.startsWith("lr_remove:")
@@ -1389,6 +1391,66 @@ async function handleButton(interaction) {
   if (!event.is_open) {
     await interaction.editReply({ content: "🔒 Este evento já está encerrado." });
     scheduleAutoDelete(interaction, 30000);
+    return;
+  }
+
+  // Botão "Encerrar Evento" no card (só liderança): pede confirmação antes de encerrar
+  if (action === "ee") {
+    if (!isEventLeader(interaction)) {
+      await interaction.editReply({
+        content: "❌ **Acesso Negado**: Apenas **Comandantes, Sub Comandantes e Oficiais** podem encerrar eventos.",
+      });
+      scheduleAutoDelete(interaction, 30000);
+      return;
+    }
+    const total = db.getAttendance(eventId).length;
+    await interaction.editReply({
+      content:
+        `🔒 Encerrar o evento **${event.name}**?
+` +
+        `Presentes confirmados: **${total}**. A lista completa será enviada para a sala de controle de presença.`,
+      components: [
+        new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId(`eec:${eventId}`).setLabel("Confirmar encerramento").setStyle(ButtonStyle.Danger)
+        ),
+      ],
+    });
+    scheduleAutoDelete(interaction, 60000);
+    return;
+  }
+
+  // Confirmação do encerramento: fecha, publica o relatório em #controle-de-presença e limpa o card
+  if (action === "eec") {
+    if (!isEventLeader(interaction)) {
+      await interaction.editReply({
+        content: "❌ **Acesso Negado**: Apenas **Comandantes, Sub Comandantes e Oficiais** podem encerrar eventos.",
+        components: [],
+      });
+      scheduleAutoDelete(interaction, 30000);
+      return;
+    }
+    db.closeEvent(eventId);
+    const attendance = db.getAttendance(eventId);
+    const closedEvent = db.getEventById(eventId);
+
+    await interaction.editReply({
+      content: `🔒 **Evento #${eventId} (${closedEvent.name}) encerrado!**
+Presenças registradas: **${attendance.length}**. O relatório foi enviado para a sala de controle de presença.`,
+      components: [],
+    });
+    scheduleAutoDelete(interaction, 60000);
+
+    await announceEventClosure(interaction.guild, closedEvent, attendance, interaction.member?.displayName);
+
+    if (closedEvent.message_id && closedEvent.channel_id) {
+      try {
+        const channel = await interaction.client.channels.fetch(closedEvent.channel_id);
+        const message = await channel.messages.fetch(closedEvent.message_id);
+        await message.delete();
+      } catch (err) {
+        console.warn(`Não foi possível apagar o card do evento ${eventId}:`, err.message);
+      }
+    }
     return;
   }
 

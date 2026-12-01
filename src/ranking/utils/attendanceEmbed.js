@@ -82,6 +82,10 @@ function buildEventComponents(eventId, isOpen) {
       new ButtonBuilder()
         .setCustomId(`lr:${eventId}`)
         .setLabel("🗑️ Remover Membro")
+        .setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder()
+        .setCustomId(`ee:${eventId}`)
+        .setLabel("🔒 Encerrar Evento")
         .setStyle(ButtonStyle.Secondary)
     ),
   ];

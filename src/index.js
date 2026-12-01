@@ -459,7 +459,7 @@ client.on('interactionCreate', async (interaction) => {
   // Trata Botões
   if (interaction.isButton()) {
     const [action] = interaction.customId.split(':');
-    if (['pa', 'pr', 'aa', 'ar', 'lr'].includes(action) || interaction.customId.startsWith('btn_guia_') || interaction.customId.startsWith('btn_criar_') || interaction.customId.startsWith('btn_encerrar_') || interaction.customId.startsWith('btn_historico_')) {
+    if (['pa', 'pr', 'aa', 'ar', 'lr', 'ee', 'eec'].includes(action) || interaction.customId.startsWith('btn_guia_') || interaction.customId.startsWith('btn_criar_') || interaction.customId.startsWith('btn_encerrar_') || interaction.customId.startsWith('btn_historico_')) {
       return handleRankingInteraction(interaction);
     }
 
