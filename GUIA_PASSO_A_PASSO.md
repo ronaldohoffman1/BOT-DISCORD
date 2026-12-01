@@ -14,7 +14,7 @@ Este guia ensina do zero como criar o seu bot no Discord, dar as permissões nec
 5. Na aba lateral esquerda em **"General Information"**:
    - Copie o **APPLICATION ID** (Client ID) e guarde.
 
----
+--- xxx 
 
 ## 2️⃣ Configurar o Bot e Ativar as Intenções (MUITO IMPORTANTE)
 
