@@ -54,26 +54,28 @@ module.exports = {
     {
       name: '🐉┃PVE', match: ['pveraid', 'pve'], access: 'members',
       channels: [
-        { name: '📋・lfg-pve', type: 'text', topic: 'Procurando grupo para PvE? Chame aqui: conteúdo, classe e GS.' },
-        { name: '📋・lfg-ludra-santuário', type: 'text', guest: true, topic: 'Procurando grupo para Ludra ou Santuário. Convidados também podem usar.' },
-        { name: '📖・guia-ludra-santuário', type: 'text', guest: true, readOnly: true, topic: 'Dicas de Ludra e Santuário – Purificação da Erosão' },
         { name: '🐉・PvE 1', type: 'voice', match: ['pve1', 'aionpve', 'aionpt1'], moveFrom: true },
         { name: '🐉・PvE 2', type: 'voice', match: ['pve2', 'aionfarm', 'aionpt2'], moveFrom: true },
         { name: '🐉・PvE 3', type: 'voice', match: ['pve3'] },
         { name: '🐉・PvE 4', type: 'voice', match: ['pve4'] },
-        { name: '🐲・Ludra Normal', type: 'voice', guest: true, match: ['ludranormal'] },
-        { name: '🐲・Ludra Hard', type: 'voice', guest: true, match: ['ludrahard'] },
-        { name: '🏛️・Santuário – Purificação da Erosão 1', type: 'voice', guest: true, match: ['santuariopurificacaodaerosao1'] },
-        { name: '🏛️・Santuário – Purificação da Erosão 2', type: 'voice', guest: true, match: ['santuariopurificacaodaerosao2'] },
         { name: '🔥・Raid 1', type: 'voice', match: ['raid1'] },
         { name: '🔥・Raid 2', type: 'voice', match: ['raid2'] },
         { name: '🔥・Raid 3', type: 'voice', match: ['raid3'] }
       ]
     },
     {
+      name: '🐲┃LUDRA & SANTUÁRIO', match: ['ludrasantuario'], access: 'members',
+      channels: [
+        { name: '📖・guia-ludra-santuário', type: 'text', guest: true, readOnly: true, topic: 'Dicas de Ludra e Santuário – Purificação da Erosão' },
+        { name: '🐲・Ludra Normal', type: 'voice', guest: true, match: ['ludranormal'] },
+        { name: '🐲・Ludra Hard', type: 'voice', guest: true, match: ['ludrahard'] },
+        { name: '🏛️・Santuário – Purificação da Erosão 1', type: 'voice', guest: true, match: ['santuariopurificacaodaerosao1'] },
+        { name: '🏛️・Santuário – Purificação da Erosão 2', type: 'voice', guest: true, match: ['santuariopurificacaodaerosao2'] }
+      ]
+    },
+    {
       name: '⚔️┃PVP', match: ['pvpguerra', 'pvp'], access: 'members',
       channels: [
-        { name: '📋・lfg-pvp', type: 'text', topic: 'Procurando grupo para PvP / arena? Chame aqui.' },
         { name: '⚔️・PvP 1', type: 'voice', match: ['pvp1', 'aionpvpraid'], moveFrom: true },
         { name: '⚔️・PvP 2', type: 'voice', match: ['pvp2'] },
         { name: '⚔️・PvP 3', type: 'voice', match: ['pvp3'] },
@@ -81,13 +83,12 @@ module.exports = {
       ]
     },
     {
-      name: '🏰┃GUERRA, CERCO & NAHMA', match: ['guerracerconahma'], access: 'members',
+      name: '🏰┃GUERRAS & NAHMA', match: ['guerrasnahma', 'guerracerconahma'], access: 'members', botBound: true,
       channels: [
-        { name: '🏰・guerra-de-facções', type: 'text', match: ['guerradefaccoes'], topic: 'Chamadas e estratégia para a guerra Elyos x Asmodianos (Abismo, fortalezas, invasões)' },
-        { name: '🗺️・marcações-cerco', type: 'text', match: ['marcacoescerco'], topic: 'Marcações e posições do Cerco ao Artefato' },
-        { name: '👹・horários-nahma', type: 'text', match: ['horariosnahma'], topic: 'Horários e chamadas do boss Nahma' },
-        // A sala "Guerra de Facções 1" existente vira a única sala de guerra (a 2 e a 3 sobram, não são apagadas)
-        { name: '🏰・Guerra de Facções', type: 'voice', match: ['guerradefaccoes1', 'guerradefaccoesvoz'], renameExisting: true },
+        { name: '🗺️・marcações-guerra', type: 'text', match: ['marcacoesguerra', 'marcacoescerco'], optional: true },
+        { name: '🗺️・marcações-nahma', type: 'text', match: ['marcacoesnahma'], optional: true },
+        { name: '🏰・guerra-de-facções', type: 'text', match: ['guerradefaccoes'], optional: true },
+        { name: '🏰・Guerra de Facções', type: 'voice', match: ['guerradefaccoes1', 'guerradefaccoes'], renameExisting: true },
         { name: '👹・Boss Nahma', type: 'voice', match: ['bossnahma'] }
       ]
     },
@@ -97,7 +98,7 @@ module.exports = {
         { name: '📈・progressão-de-gs', type: 'text', readOnly: true, match: ['progressaodegs'], topic: 'Do 0 ao 3.000+ GS: o que fazer em cada faixa' },
         { name: '🔁・truque-gear-transfer', type: 'text', readOnly: true, match: ['truquegeartransfer'], topic: 'Como economizar Kina e Enhance Stones com o Gear Transfer' },
         { name: '⚠️・erros-que-atrasam', type: 'text', readOnly: true, match: ['erroscomuns', 'erroscomunsqueatrasam', 'erroqueatrasam'], topic: 'Erros que atrasam sua evolução' },
-        { name: '🔗・builds-e-sites', type: 'text', readOnly: true, match: ['buildsesites'], topic: 'Sites de builds e ferramentas (Notmeter, Kisk, Questlog)' },
+        { name: '🔗・kisk-linhas-gears-arcanas', type: 'text', readOnly: true, optional: true, match: ['kisklinhasgearsarcanas', 'buildsesites'], topic: 'Sites de builds e ferramentas (Notmeter, Kisk, Questlog)' },
         ...GUIA_CLASSES
       ]
     },
@@ -105,7 +106,6 @@ module.exports = {
       name: '🎙️┃SOCIAL & AFK', match: ['comunidade', 'social', 'socialafk'], access: 'members',
       channels: [
         { name: '💬・geral', type: 'text', match: ['geral'] },
-        { name: '🍻・taverna', type: 'text', match: ['taverna'], optional: true },
         { name: '🎵・toque-sua-música', type: 'text', match: ['toquesuamusica'] },
         { name: '🔊・Bate Papo 1', type: 'voice', match: ['batepapo1', 'batepapo'] },
         { name: '🔊・Bate Papo 2', type: 'voice', match: ['batepapo2'] },
