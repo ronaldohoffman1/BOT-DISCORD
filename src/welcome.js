@@ -31,7 +31,12 @@ function tagButton() {
       .setCustomId('btn_open_tag_selector')
       .setLabel('Escolher Minha Classe')
       .setEmoji('⚔️')
-      .setStyle(ButtonStyle.Success)
+      .setStyle(ButtonStyle.Success),
+    new ButtonBuilder()
+      .setCustomId('btn_guest_role')
+      .setLabel('Vim só fazer conteúdo')
+      .setEmoji('🎟️')
+      .setStyle(ButtonStyle.Primary)
   );
 }
 
@@ -46,7 +51,7 @@ function steps(guild) {
     `chat da guilda, PvE, Raid, PvP e Guerra de Facções.\n\n` +
     `**3️⃣ Quer entrar na legião?** Apresente-se em ${channelMention(guild, '📝・recrutamento')} ` +
     `com nick, classe, nível/GS e horários. Quem entra recebe a tag **🪽┃Legionário** da liderança; ` +
-    `quem é só amigo da guilda recebe **🤝┃Amigos**.\n\n` +
+    `quem vem só fazer conteúdo (Ludra, Santuário) clica em **🎟️ Vim só fazer conteúdo** e recebe **🎟️┃Convidado**.\n\n` +
     `**4️⃣ Builds:** veja as mais vistas da sua classe em **📖┃GUIA DAS CLASSES**.`
   );
 }

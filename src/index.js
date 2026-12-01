@@ -24,6 +24,7 @@ const { getGuildSetting, setGuildSetting } = require('./storage');
 const slashCommands = require('./commands');
 const { setupGameChannels } = require('./channelManager');
 const { startAvisos } = require('./avisos');
+const { startAutoVoice } = require('./autoVoice');
 const { findWelcomeChannel, welcomeMessage } = require('./welcome');
 const {
   rankingCommands,
@@ -37,7 +38,8 @@ const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMembers, // Necessário para detectar novos membros (GuildMemberAdd)
-    GatewayIntentBits.GuildMessages
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.GuildVoiceStates // Salas de voz automáticas (PvE/PvP)
   ]
 });
 
@@ -55,6 +57,9 @@ client.once('clientReady', async () => {
 
   // Avisos automáticos do Aion 2 (atualizações, Fenda, Festival Shugo)
   startAvisos(client);
+
+  // Salas de voz numeradas automáticas (PvE e PvP)
+  startAutoVoice(client);
 
   const nemonToken = process.env.NEMON_DISCORD_TOKEN;
   const isDualBot = !!(nemonToken && nemonToken !== process.env.DISCORD_TOKEN);
@@ -456,6 +461,29 @@ client.on('interactionCreate', async (interaction) => {
     const [action] = interaction.customId.split(':');
     if (['pa', 'pr', 'aa', 'ar', 'lr'].includes(action) || interaction.customId.startsWith('btn_guia_') || interaction.customId.startsWith('btn_criar_') || interaction.customId.startsWith('btn_encerrar_') || interaction.customId.startsWith('btn_historico_')) {
       return handleRankingInteraction(interaction);
+    }
+
+    // Botão "Vim só fazer conteúdo": dá o cargo Convidado (só enxerga Ludra, Santuário e Visitantes)
+    if (interaction.customId === 'btn_guest_role') {
+      const guestDef = config.legionRoles.find(r => r.name.includes('Convidado'));
+      const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+      const guestRole = interaction.guild.roles.cache.find(r => norm(r.name) === norm(guestDef.name));
+      const isGuild = interaction.member.roles.cache.some(r =>
+        ['legionario', 'oficialdeelite', 'subcomandante', 'comandante', 'gods'].includes(norm(r.name)));
+      let content;
+      if (isGuild) content = '✅ Você já é da guilda: não precisa do cargo de convidado.';
+      else if (!guestRole) content = '❌ O cargo de convidado ainda não existe. Avise a liderança.';
+      else if (interaction.member.roles.cache.has(guestRole.id)) content = '✅ Você já é **Convidado**. Veja as salas de Ludra e Santuário!';
+      else {
+        try {
+          await interaction.member.roles.add(guestRole, 'Pediu acesso como convidado');
+          content = `🎟️ Pronto! Você agora é **${guestRole.name}**. Chame grupo em **lfg-ludra-santuário** e entre nas salas de voz de Ludra e Santuário. Quer entrar na guilda? Fale em **recrutamento**.`;
+        } catch (err) {
+          console.error('Erro ao dar cargo Convidado:', err.message);
+          content = '❌ Não consegui dar o cargo agora. Avise a liderança.';
+        }
+      }
+      return interaction.reply({ content, flags: MessageFlags.Ephemeral });
     }
 
     // Botão que abre a tela de seleção privada

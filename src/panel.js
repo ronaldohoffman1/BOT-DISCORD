@@ -54,7 +54,13 @@ function createGateComponents() {
     .setEmoji('📋')
     .setStyle(ButtonStyle.Secondary);
 
-  return [new ActionRowBuilder().addComponents(btnOpen, btnView)];
+  const btnGuest = new ButtonBuilder()
+    .setCustomId('btn_guest_role')
+    .setLabel('Vim só fazer conteúdo')
+    .setEmoji('🎟️')
+    .setStyle(ButtonStyle.Primary);
+
+  return [new ActionRowBuilder().addComponents(btnOpen, btnView, btnGuest)];
 }
 
 /**

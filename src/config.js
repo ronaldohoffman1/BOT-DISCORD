@@ -44,6 +44,11 @@ module.exports = {
       permissions: []
     },
     {
+      name: "🎟️┃Convidado", color: "#1ABC9C",
+      description: "Jogador de fora que vem só fazer conteúdo (Ludra, Santuário) — não é da guilda",
+      permissions: []
+    },
+    {
       name: "🤝┃Amigos", color: "#95A5A6",
       description: "Amigo da guilda (não é membro)",
       permissions: []
@@ -182,7 +187,7 @@ module.exports = {
         key: "fenda", name: "Fenda (Rift)", emoji: "🌀", color: 0x8E44AD, mention: "@everyone",
         hours: [2, 5, 8, 11, 14, 17, 20, 23], minute: 0, leadMinutes: 5,
         description: "Os portais da Fenda ficam abertos só **10 minutos**. Entrou, você tem cerca de **1 hora** no território inimigo.\n" +
-          "⚔️ Bora de grupo: chama a galera em **⚔️・PvP 1** ou **🏰・Guerra de Facções 1**!"
+          "⚔️ Bora de grupo: chama a galera em **⚔️・PvP 1** ou **🏰・Guerra de Facções**!"
       },
       {
         key: "shugo", name: "Festival Shugo", emoji: "🎪", color: 0xF1C40F, mention: "@everyone",
@@ -207,7 +212,7 @@ module.exports = {
         key: "cerco", name: "Cerco ao Artefato", emoji: "🏯", color: 0xD35400, mention: "@everyone",
         days: [1, 4, 6], hours: [21], minute: 0, leadMinutes: 10,
         description: "Guerra pelos artefatos no Abismo (segunda, quinta e sábado às 21h). O Corredor do Abismo fica aberto só **5 minutos**!\n" +
-          "🏰 Todo mundo em **🏰・Guerra de Facções 1**."
+          "🏰 Todo mundo em **🏰・Guerra de Facções**."
       }
     ]
   },

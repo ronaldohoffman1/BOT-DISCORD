@@ -36,6 +36,14 @@ const READ_ONLY_DENY = [
  * - Sala Oficial de Ausente (AFK) do Discord com descida automática após 5 min
  */
 async function setupGameChannels(guild) {
+  // Layout antigo desativado: o servidor agora é organizado por scripts/v2/reorganizar.js
+  // (com simulação antes de aplicar). Rodar o layout antigo bagunçaria as salas novas.
+  if (!process.env.FORCE_OLD_LAYOUT) {
+    return {
+      error: '⚠️ Este comando foi desativado porque o servidor usa o novo layout (Ludra, Santuário, Visitantes...). ' +
+        'Peça ao administrador para rodar `node scripts/v2/reorganizar.js` (simula primeiro, só aplica com `--apply`).'
+    };
+  }
   await guild.roles.fetch();
   await guild.channels.fetch();
 
