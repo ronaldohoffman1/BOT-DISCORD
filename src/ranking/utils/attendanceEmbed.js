@@ -5,7 +5,26 @@ const {
   ButtonStyle,
 } = require("discord.js");
 
-const MAX_LIST = 20;
+// Limites do Discord: 1024 caracteres por campo e 6000 no card inteiro
+const FIELD_MAX = 1024;
+const EMBED_MAX = 6000;
+
+/** Divide as linhas em blocos que cabem num campo cada. */
+function chunkForFields(lines) {
+  const chunks = [];
+  let cur = "";
+  for (const line of lines) {
+    const next = cur ? `${cur}\n${line}` : line;
+    if (next.length > FIELD_MAX && cur) {
+      chunks.push(cur);
+      cur = line;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
 
 function formatStartAt(startAt) {
   if (!startAt) return null;
@@ -18,18 +37,12 @@ function buildEventEmbed(event, attendance, guild = null) {
   const total = attendance.length;
   const isOpen = !!event.is_open;
 
-  let listText = "*Nenhum presente ainda.*";
-  if (total > 0) {
-    listText = attendance
-      .slice(0, MAX_LIST)
-      .map((a, i) => {
-        const member = guild?.members?.cache?.get(a.user_id);
-        const name = member?.displayName || a.username;
-        return `\`${String(i + 1).padStart(2, "0")}.\` ${name}`;
-      })
-      .join("\n");
-    if (total > MAX_LIST) listText += `\n*… e mais ${total - MAX_LIST} membro(s)*`;
-  }
+  // Lista TODOS os presentes
+  const lines = attendance.map((a, i) => {
+    const member = guild?.members?.cache?.get(a.user_id);
+    const name = member?.displayName || a.username;
+    return `\`${String(i + 1).padStart(2, "0")}.\` ${name}`;
+  });
 
   const embed = new EmbedBuilder()
     .setColor(isOpen ? 0x57f287 : 0xed4245)
@@ -42,16 +55,32 @@ function buildEventEmbed(event, attendance, guild = null) {
   }
 
   embed
-    .addFields(
-      { name: "📂 Categoria", value: event.category || "Geral", inline: true },
-      { name: `👥 Presentes — ${total}`, value: listText }
-    )
+    .addFields({ name: "📂 Categoria", value: event.category || "Geral", inline: true })
     .setFooter({
       text: isOpen
         ? `ID: ${event.id} · criado por ${event.created_by}`
         : `Encerrado · ${total} presença${total !== 1 ? "s" : ""}`,
     })
     .setTimestamp();
+
+  const title = `👥 Presentes — ${total}`;
+  const chunks = total > 0 ? chunkForFields(lines) : ["*Nenhum presente ainda.*"];
+  // espaço que sobra no card depois do título, descrição e rodapé
+  const data = embed.data;
+  let used = (data.title?.length || 0) + (data.description?.length || 0) + (data.footer?.text.length || 0) +
+    (data.fields || []).reduce((n, f) => n + f.name.length + f.value.length, 0);
+  let shown = 0;
+  for (let i = 0; i < chunks.length; i++) {
+    const name = i === 0 ? title : "\u200b";
+    used += name.length + chunks[i].length;
+    // só acontece com mais de ~180 presentes: o Discord não aceita um card maior que isso
+    if (used > EMBED_MAX - 100 || (data.fields?.length || 0) >= 24) {
+      embed.addFields({ name: "\u200b", value: `*… e mais ${total - shown} (limite de tamanho do Discord)*` });
+      break;
+    }
+    embed.addFields({ name, value: chunks[i] });
+    shown += chunks[i].split("\n").length;
+  }
 
   return embed;
 }
