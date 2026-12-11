@@ -17,6 +17,7 @@ const {
   ensureRolesExist,
   ensureLegionRoles,
   handleRoleSelection,
+  syncClassNickname,
   clearAllGameRoles,
   getMemberGameRoles
 } = require('./roleManager');
@@ -414,6 +415,9 @@ client.on('interactionCreate', async (interaction) => {
         });
       }
 
+      // Corrige o apelido para "ÍCONE DA CLASSE | NICK"
+      const nickResult = await syncClassNickname(interaction.member, selectedIds);
+
       let responseMsg = `🎮 **Tags de ${result.gameTitle} Atualizadas!**\n\n`;
 
       if (result.added.length > 0) {
@@ -425,6 +429,12 @@ client.on('interactionCreate', async (interaction) => {
 
       if (result.added.length === 0 && result.removed.length === 0) {
         responseMsg += `ℹ️ Nenhuma alteração foi necessária (seleção inalterada).\n`;
+      }
+
+      if (nickResult.changed) {
+        responseMsg += `\n🏷️ **Apelido atualizado:** \`${nickResult.nick}\`\n`;
+      } else if (nickResult.error) {
+        responseMsg += `\n⚠️ Não consegui ajustar seu apelido automaticamente. Coloque o ícone da sua classe na frente do seu nick (ex: \`⚔️ | SeuNick\`).\n`;
       }
 
       responseMsg += `\n✨ *Suas salas exclusivas foram liberadas no servidor!*\n` +

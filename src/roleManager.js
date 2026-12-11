@@ -491,12 +491,42 @@ async function ensureLegionRoles(guild) {
   return { created, roles };
 }
 
+/**
+ * Ajusta o apelido do membro no servidor para "EMOJI DA CLASSE | NICK ATUAL".
+ * - Usa a primeira classe escolhida (a principal).
+ * - Tira o emoji/barra que já estiverem na frente do apelido, para não duplicar.
+ * - Respeita o limite de 32 caracteres do Discord.
+ * Retorna { changed, nick } ou { error } (ex: dono do servidor ou cargo acima do bot).
+ */
+async function syncClassNickname(member, selectedIds) {
+  try {
+    const classDef = config.classes.find(c => c.id === (selectedIds || [])[0]);
+    if (!member || !classDef) return { changed: false };
+
+    const current = member.nickname || member.user.globalName || member.user.username;
+    // remove emojis e a barra "|" que estiverem no começo (ex: "🔥| WG", "⚔️ | Rowan")
+    const base = current
+      .replace(/^[\s\p{Extended_Pictographic}\uFE0F\u200D|]+/u, '')
+      .trim() || member.user.username;
+
+    const prefix = `${classDef.emoji} | `;
+    const nick = (prefix + base).slice(0, 32);
+    if (member.nickname === nick) return { changed: false, nick };
+
+    await member.setNickname(nick, `Classe escolhida: ${classDef.name}`);
+    return { changed: true, nick };
+  } catch (err) {
+    return { error: err.message };
+  }
+}
+
 module.exports = {
   ensureRolesExist,
   ensureLegionRoles,
   findConfigRole,
   ensureGameSeparators,
   handleRoleSelection,
+  syncClassNickname,
   clearAllGameRoles,
   getMemberGameRoles
 };
