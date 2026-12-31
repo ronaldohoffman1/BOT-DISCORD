@@ -36,7 +36,7 @@ module.exports = {
       aliases: ["⚜️┃Elite", "Elite", "Oficial", "⚜️┃Oficial", "Oficial de Elite", "⚜️┃Oficial de elite"],
       color: "#C0392B",
       description: "Braço direito do Comandante / Oficiais da Legião",
-      permissions: ["ManageMessages", "MuteMembers", "MoveMembers", "ModerateMembers"]
+      permissions: ["KickMembers", "BanMembers", "ManageChannels", "ManageMessages", "MuteMembers", "DeafenMembers", "MoveMembers", "ManageNicknames", "ModerateMembers", "ViewAuditLog"]
     },
     {
       name: "🪽┃Legionário", color: "#5DADE2",

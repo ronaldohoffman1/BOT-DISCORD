@@ -461,7 +461,9 @@ async function ensureLegionRoles(guild) {
       created.push(role.name);
     } else {
       try {
-        await role.edit({ color: def.color, hoist: true, permissions });
+        // Só ACRESCENTA permissões: nunca tira as que a liderança deu à mão no Discord
+        const merged = role.permissions.add(permissions);
+        await role.edit({ color: def.color, hoist: true, permissions: merged });
       } catch (err) {
         console.warn(`Não foi possível editar cargo ${def.name}:`, err.message);
       }
